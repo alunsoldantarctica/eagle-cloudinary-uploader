@@ -1,10 +1,6 @@
 const cloudinary = require('cloudinary').v2;
 const fsPromises = require('fs').promises;
 
-// Get compression functions from global scope (loaded before this script)
-const compressImageIfNeeded = window.compressImageIfNeeded;
-const cleanupCompressedFile = window.cleanupCompressedFile;
-
 function initializeCloudinary(cloudName, apiKey, apiSecret) {
     cloudinary.config({
         cloud_name: cloudName,
@@ -254,6 +250,8 @@ async function uploadToCloudinary(item, uploadPreset = null) {
         }
         
         // Check if compression is needed
+        // Get compression function from window (should be loaded by now)
+        const compressImageIfNeeded = window.compressImageIfNeeded || ((path) => ({ path, compressed: false, originalSize: stats.size, compressedSize: stats.size }));
         const compressionResult = await compressImageIfNeeded(item.filePath);
         const uploadPath = compressionResult.path;
         
@@ -271,8 +269,8 @@ async function uploadToCloudinary(item, uploadPreset = null) {
         return new Promise((resolve, reject) => {
             cloudinary.uploader.upload(uploadPath, uploadOptions, async (error, result) => {
                 // Clean up compressed file if needed
-                if (compressionResult.compressed) {
-                    await cleanupCompressedFile(compressionResult.path);
+                if (compressionResult.compressed && window.cleanupCompressedFile) {
+                    await window.cleanupCompressedFile(compressionResult.path);
                 }
                 
                 if (error) {
