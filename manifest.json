@@ -1,0 +1,18 @@
+{
+    "id": "CLOUDINARY_UPLOADER_001",
+    "version": "1.0.0",
+    "platform": "all",
+    "arch": "all",
+    "name": "Cloudinary Batch Uploader",
+    "logo": "logo.png",
+    "keywords": ["cloudinary", "upload", "batch", "sync"],
+    "description": "Batch upload Eagle images to Cloudinary while preserving metadata",
+    "devTools": false,
+    "main": {
+        "url": "index.html",
+        "width": 800,
+        "height": 600,
+        "minWidth": 600,
+        "minHeight": 400
+    }
+}

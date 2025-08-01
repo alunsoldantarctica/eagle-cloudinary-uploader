@@ -1,0 +1,21 @@
+{
+  "name": "eagle-cloudinary-uploader",
+  "version": "1.0.0",
+  "description": "Eagle plugin for batch uploading images to Cloudinary",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "eagle",
+    "cloudinary",
+    "upload",
+    "batch"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cloudinary": "^1.41.0",
+    "jimp": "^0.22.10"
+  }
+}

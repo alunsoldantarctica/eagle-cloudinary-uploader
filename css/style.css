@@ -1,0 +1,519 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.container {
+    max-width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #fff;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    font-size: 1.5rem;
+    color: #2c3e50;
+}
+
+.settings-btn {
+    background: #ecf0f1;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.settings-btn:hover {
+    background: #bdc3c7;
+}
+
+.settings-panel {
+    background: #fff;
+    padding: 2rem;
+    margin: 1rem 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.settings-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+}
+
+.settings-header h2 {
+    flex: 1;
+    text-align: center;
+    margin: 0;
+}
+
+.back-btn {
+    background: transparent;
+    border: 1px solid #ddd;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #333;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    background: #f8f9fa;
+    border-color: #bdc3c7;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.checkbox-group {
+    margin: 1.5rem 0;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 0.5rem;
+    cursor: pointer;
+}
+
+.checkbox-group span {
+    user-select: none;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #2980b9;
+}
+
+.btn-primary:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: #ecf0f1;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #bdc3c7;
+}
+
+.upload-panel {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.stat-card h3 {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card p {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.items-list {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.item-card {
+    padding: 1rem;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.item-card:last-child {
+    border-bottom: none;
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.item-meta {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+}
+
+.item-tags {
+    font-size: 0.85rem;
+    color: #3498db;
+}
+
+.item-folders {
+    font-size: 0.85rem;
+    color: #9b59b6;
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.progress-section {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #ecf0f1;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #3498db;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.upload-log {
+    max-height: 200px;
+    overflow-y: auto;
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+.log-entry {
+    margin-bottom: 0.5rem;
+}
+
+.log-success {
+    color: #27ae60;
+}
+
+.log-error {
+    color: #e74c3c;
+}
+
+.log-info {
+    color: #3498db;
+}
+
+/* Reconciliation Panel Styles */
+.reconciliation-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #fff;
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 2rem;
+}
+
+.reconciliation-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+}
+
+.reconciliation-header h2 {
+    flex: 1;
+    text-align: center;
+    margin: 0;
+}
+
+.reconciliation-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.reconciliation-options {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.reconciliation-options h3 {
+    margin-bottom: 1rem;
+    color: #2c3e50;
+}
+
+.reconciliation-options .form-group label {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.reconciliation-options .form-group label:hover {
+    background: #e9ecef;
+}
+
+.reconciliation-options input[type="radio"] {
+    margin-right: 0.5rem;
+}
+
+.reconciliation-options small {
+    margin-left: 1.5rem;
+    color: #6c757d;
+    font-size: 0.85rem;
+}
+
+#confidence-threshold {
+    width: 200px;
+    margin-right: 1rem;
+}
+
+#confidence-value {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.reconciliation-summary {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.summary-stat {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    flex: 1;
+    min-width: 120px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.high-confidence .stat-value {
+    color: #27ae60;
+}
+
+.medium-confidence .stat-value {
+    color: #f39c12;
+}
+
+.low-confidence .stat-value {
+    color: #e74c3c;
+}
+
+.matches-list {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 2rem;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.match-item {
+    padding: 1rem;
+    border-bottom: 1px solid #e9ecef;
+    transition: background 0.2s;
+}
+
+.match-item:hover {
+    background: #f8f9fa;
+}
+
+.match-item:last-child {
+    border-bottom: none;
+}
+
+.match-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.match-confidence {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.confidence-high {
+    background: #d4edda;
+    color: #155724;
+}
+
+.confidence-medium {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.confidence-low {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.match-details {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.tag-diff {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.tags-to-add {
+    color: #28a745;
+}
+
+.tags-to-remove {
+    color: #dc3545;
+}
+
+.reconciliation-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.rename-info {
+    margin-top: 0.75rem;
+    padding: 0.5rem;
+    background: #f0f4ff;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.rename-change,
+.folder-change {
+    color: #4a5568;
+    margin: 0.25rem 0;
+}
+
+.rename-change {
+    color: #3182ce;
+}
+
+.folder-change {
+    color: #805ad5;
+}
+
+.reconciliation-options h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+    color: #2c3e50;
+}

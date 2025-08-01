@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloudinary Batch Uploader</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cloudinary Batch Uploader</h1>
+            <button id="settings-btn" class="settings-btn">⚙️ Settings</button>
+        </header>
+
+        <!-- Settings Panel -->
+        <div id="settings-panel" class="settings-panel hidden">
+            <div class="settings-header">
+                <button id="back-btn" class="back-btn">← Back</button>
+                <h2>Cloudinary Settings</h2>
+            </div>
+            <div class="form-group">
+                <label>Cloud Name:</label>
+                <input type="text" id="cloud-name" placeholder="your-cloud-name">
+            </div>
+            <div class="form-group">
+                <label>API Key:</label>
+                <input type="text" id="api-key" placeholder="your-api-key">
+            </div>
+            <div class="form-group">
+                <label>API Secret:</label>
+                <input type="password" id="api-secret" placeholder="your-api-secret">
+            </div>
+            <div class="form-group">
+                <label>Upload Preset (optional):</label>
+                <input type="text" id="upload-preset" placeholder="preset-name">
+            </div>
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox" id="stay-on-top">
+                    <span>Keep window on top</span>
+                </label>
+            </div>
+            <button id="save-settings" class="btn-primary">Save Settings</button>
+        </div>
+
+        <!-- Main Upload Panel -->
+        <div id="upload-panel" class="upload-panel">
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Selected Items</h3>
+                    <p id="total-selected">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Need Upload</h3>
+                    <p id="need-upload">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Already Uploaded</h3>
+                    <p id="already-uploaded">0</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="analyze-btn" class="btn-secondary">Analyze Selected</button>
+                <button id="upload-btn" class="btn-primary" disabled>Start Upload</button>
+                <button id="reconcile-btn" class="btn-secondary">Sync with Cloudinary</button>
+            </div>
+
+            <!-- Items List -->
+            <div id="items-list" class="items-list hidden">
+                <h3>Items to Upload</h3>
+                <div id="items-container"></div>
+            </div>
+
+            <!-- Progress Section -->
+            <div id="progress-section" class="progress-section hidden">
+                <div class="progress-header">
+                    <h3>Upload Progress</h3>
+                    <span id="progress-text">0 / 0</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div id="upload-log" class="upload-log"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Reconciliation Panel -->
+    <div id="reconciliation-panel" class="reconciliation-panel hidden">
+        <div class="reconciliation-header">
+            <button id="reconcile-back-btn" class="back-btn">← Back</button>
+            <h2>Sync Eagle with Cloudinary</h2>
+        </div>
+        
+        <div class="reconciliation-content">
+            <div class="reconciliation-options">
+                <h3>Matching Strategy</h3>
+                <div class="form-group">
+                    <label>
+                        <input type="radio" name="match-strategy" value="smart" checked>
+                        <span>Smart Match (Recommended)</span>
+                        <small>Uses filename, size, and dimensions</small>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="radio" name="match-strategy" value="strict">
+                        <span>Strict Match</span>
+                        <small>Exact base filename only</small>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="radio" name="match-strategy" value="fuzzy">
+                        <span>Fuzzy Match</span>
+                        <small>Similar filenames allowed</small>
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>Confidence Threshold</label>
+                    <input type="range" id="confidence-threshold" min="0.5" max="1" step="0.05" value="0.7">
+                    <span id="confidence-value">0.7</span>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="dry-run" checked>
+                        <span>Dry Run (Preview only)</span>
+                    </label>
+                </div>
+                
+                <h3>Sync Options</h3>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="sync-tags" checked>
+                        <span>Sync Tags</span>
+                    </label>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="rename-files" checked>
+                        <span>Rename Files to Match Eagle Names</span>
+                    </label>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="organize-folders" checked>
+                        <span>Organize into Eagle Folder Structure</span>
+                    </label>
+                </div>
+                
+                <button id="start-reconciliation" class="btn-primary">Start Analysis</button>
+            </div>
+            
+            <div id="reconciliation-results" class="reconciliation-results hidden">
+                <h3>Reconciliation Results</h3>
+                
+                <div class="reconciliation-summary">
+                    <div class="summary-stat">
+                        <span class="stat-label">Total Items</span>
+                        <span id="total-items" class="stat-value">0</span>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="stat-label">Matches Found</span>
+                        <span id="matches-found" class="stat-value">0</span>
+                    </div>
+                    <div class="summary-stat high-confidence">
+                        <span class="stat-label">High Confidence</span>
+                        <span id="high-confidence" class="stat-value">0</span>
+                    </div>
+                    <div class="summary-stat medium-confidence">
+                        <span class="stat-label">Medium Confidence</span>
+                        <span id="medium-confidence" class="stat-value">0</span>
+                    </div>
+                    <div class="summary-stat low-confidence">
+                        <span class="stat-label">Low Confidence</span>
+                        <span id="low-confidence" class="stat-value">0</span>
+                    </div>
+                </div>
+                
+                <div class="matches-list" id="matches-list">
+                    <!-- Matches will be populated here -->
+                </div>
+                
+                <div class="reconciliation-actions">
+                    <button id="apply-sync" class="btn-primary" disabled>Apply Tag Sync</button>
+                    <button id="export-csv" class="btn-secondary">Export CSV</button>
+                    <button id="export-json" class="btn-secondary">Export JSON</button>
+                </div>
+                
+                <div id="sync-progress" class="progress-section hidden">
+                    <div class="progress-bar">
+                        <div id="sync-progress-fill" class="progress-fill"></div>
+                    </div>
+                    <div id="sync-log" class="upload-log"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/image-compression.js"></script>
+    <script src="js/cloudinary-service.js"></script>
+    <script src="js/reconciliation-service.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/reconciliation-ui.js"></script>
+</body>
+</html>
